@@ -1,0 +1,18 @@
+[project]
+name = "inky-yt-capture"
+version = "1.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "inky-dash-feeds-common",
+    "yt-dlp>=2025.2.19",
+    "schedule>=1.2.2",
+    "pillow>=11.1.0",
+    "python-dotenv>=1.0.1",
+    "yt-dlp-ejs>=0.8.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+inky-dash-feeds-common = { workspace = true }
