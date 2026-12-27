@@ -1,5 +1,4 @@
 import argparse
-import threading
 import time
 from pathlib import Path
 
@@ -7,7 +6,7 @@ import jinja2
 import schedule
 from inky_dash_common.logger import get_logger
 from inky_dash_common.screenshot import ScreenshotCapture
-from inky_dash_common.server.image_server import serve_image
+from inky_dash_common.server.image_server import start_image_server
 
 from src.data.models import DisplayRange
 from src.services.energy_data_composer import EnergyDataComposer
@@ -58,17 +57,14 @@ def try_generate_energy_data_image(file_name: str = "energy_data"):
 if __name__ == "__main__":
     if args.server:
         port = args.port or 9000
-        threading.Thread(
-            target=lambda: serve_image(
-                port,
-                lambda p: (
-                    (root_dir / p.lstrip("/"))
-                    if p.startswith("/screenshots/") and p.endswith(".png")
-                    else None
-                ),
+        start_image_server(
+            port,
+            lambda p: (
+                (root_dir / p.lstrip("/"))
+                if p.startswith("/screenshots/") and p.endswith(".png")
+                else None
             ),
-            daemon=True,
-        ).start()
+        )
 
     try_generate_energy_data_image()
     for minute in (":00", ":15", ":30", ":45"):

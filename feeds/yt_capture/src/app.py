@@ -1,14 +1,13 @@
 import argparse
 import io
 import subprocess
-import threading
 import time
 from pathlib import Path
 
 import schedule
 import yt_dlp
 from inky_dash_common.logger import get_logger
-from inky_dash_common.server.image_server import serve_image
+from inky_dash_common.server.image_server import start_image_server
 from PIL import Image
 
 from src.env_loader import CROP, HEIGHT, REFRESH_RATE_MINUTES, WIDTH, YOUTUBE_URL
@@ -123,7 +122,7 @@ if __name__ == "__main__":
         def resolver(p: str) -> Path | None:
             return frame_path if p == "/latest_frame.png" else None
 
-        threading.Thread(target=lambda: serve_image(port, resolver), daemon=True).start()
+        start_image_server(port, resolver)
 
     schedule.every(REFRESH_RATE_MINUTES).minutes.do(capture_latest_frame)
     schedule.run_all()

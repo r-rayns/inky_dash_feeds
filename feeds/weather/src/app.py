@@ -1,5 +1,4 @@
 import argparse
-import threading
 import time
 from pathlib import Path
 
@@ -7,7 +6,7 @@ import jinja2
 import schedule
 from inky_dash_common.logger import get_logger
 from inky_dash_common.screenshot import ScreenshotCapture
-from inky_dash_common.server.image_server import serve_image
+from inky_dash_common.server.image_server import start_image_server
 from inky_dash_common.shared_models import DISPLAY_SIZES
 
 from src.services.weather_display import WeatherDisplay
@@ -73,10 +72,7 @@ if __name__ == "__main__":
         port = args.port or 9001
         logger.info(f"The generated weather image will be hosted on server port {port}")
 
-        threading.Thread(
-            target=lambda: serve_image(port, path_resolver),
-            daemon=True,
-        ).start()
+        start_image_server(port, path_resolver)
 
     generate_weather_forecast()
     for minute in (":00", ":15", ":30", ":45"):
