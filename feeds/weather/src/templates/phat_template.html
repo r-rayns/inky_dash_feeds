@@ -97,10 +97,32 @@
         flex-flow: column;
       }
 
-      /* No room for sunrise/sunset beside the temperature on the 212x104 pHAT */
+      /* No room for sunrise/sunset beside the temperature on the 212x104 pHAT,
+         so they go on one line underneath it, and wind and rain share one
+         full-width line at the bottom to make the height for it */
       @media (max-width: 212px) {
+        .temperature {
+          flex-flow: column;
+          align-items: flex-start;
+          justify-content: center;
+          gap: 2px;
+          line-height: 1;
+        }
+
         .sun-info {
-          display: none;
+          flex-flow: row;
+          gap: 0.4em;
+        }
+
+        .weather-icon {
+          grid-row: 1 / span 2;
+          justify-content: center;
+        }
+
+        .addtional-info {
+          grid-column: 1 / span 3;
+          display: flex;
+          justify-content: space-evenly;
         }
       }
 
