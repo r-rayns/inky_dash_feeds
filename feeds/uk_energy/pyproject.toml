@@ -3,12 +3,11 @@ name = "inky-uk-energy"
 version = "2.0.2"
 requires-python = ">=3.10"
 dependencies = [
-    "inky-dash-feeds-common",
+    "inky-dash-feeds-common[screenshot]",
     "requests>=2.32.3",
     "pytz>=2024.2",
     "schedule>=1.2.2",
     "jinja2>=3.1.6",
-    "playwright>=1.51.0",
     "python-dotenv>=1.0.1",
 ]
 

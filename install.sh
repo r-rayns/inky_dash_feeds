@@ -105,8 +105,9 @@ select_feed() {
   echo
   echo -e "  ${Bold_White}1)${Colour_Off} UK Energy  ($(install_status inky_uk_energy))"
   echo -e "  ${Bold_White}2)${Colour_Off} YT Capture ($(install_status inky_yt_capture))"
+  echo -e "  ${Bold_White}3)${Colour_Off} Weather    ($(install_status inky_weather))"
   echo
-  read -rp "Enter choice [1-2]: " choice
+  read -rp "Enter choice [1-3]: " choice
   echo
 
   case $choice in
@@ -119,6 +120,11 @@ select_feed() {
     FEED_NAME="YT Capture"
     FEED_DIR="${REPO_DIR}/feeds/yt_capture"
     SERVICE_NAME="inky_yt_capture"
+    ;;
+  3)
+    FEED_NAME="Weather"
+    FEED_DIR="${REPO_DIR}/feeds/weather"
+    SERVICE_NAME="inky_weather"
     ;;
   *)
     error "Invalid choice: '${choice}'"
@@ -146,6 +152,11 @@ check_env() {
   fi
 }
 
+# Feeds that render HTML to PNG list playwright in their requirements and need a browser
+needs_playwright() {
+  grep -q '^playwright==' "${FEED_DIR}/requirements.txt"
+}
+
 install_dependencies() {
   # Use the user who invoked sudo, otherwise use the current user
   local service_user="${SUDO_USER:-$USER}"
@@ -163,7 +174,7 @@ install_dependencies() {
   fi
   success "✓ Dependencies installed"
 
-  if [[ "$SERVICE_NAME" == "inky_uk_energy" ]]; then
+  if needs_playwright; then
     info_bold "Installing Playwright browsers..."
     if ! sudo -u "$service_user" "${VENV_DIR}/bin/playwright" install chromium; then
       error "Failed to install Playwright browsers"
@@ -269,7 +280,7 @@ update() {
   fi
   success "✓ Dependencies updated"
 
-  if [[ "$SERVICE_NAME" == "inky_uk_energy" ]]; then
+  if needs_playwright; then
     info_bold "Updating Playwright browsers..."
     if ! sudo -u "$service_user" "${VENV_DIR}/bin/playwright" install chromium; then
       error "Failed to update Playwright browsers"

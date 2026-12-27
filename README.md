@@ -10,11 +10,12 @@ Each feed generates an image that Inky Dash's **Image Feed** mode can poll and d
 | ------------------------------ | --------------------------------------------------------------------------- |
 | [yt_capture](feeds/yt_capture) | Captures the latest frame from a YouTube live stream                        |
 | [uk_energy](feeds/uk_energy)   | Displays the current UK energy generation mix from the Carbon Intensity API |
+| [weather](feeds/weather)       | Displays the current weather for your location from the Open-Meteo API      |
 
 ## Install 🫙
 
 - Clone the repo
-- Configure the .env file for the feed you wish to run (examples for each feed in .example.env)
+- Configure the .env file for the feed you wish to run (examples for each feed in .env.example)
 - Run the install script (as sudo)
 - When prompted select the feed you want to install
 
@@ -58,6 +59,7 @@ uv sync
 # Or install a single feed's dependencies only
 uv sync --package inky-yt-capture
 uv sync --package inky-uk-energy
+uv sync --package inky-weather
 ```
 
 ## Running a feed
@@ -70,6 +72,9 @@ cp feeds/yt_capture/.env.example feeds/yt_capture/.env
 
 cp feeds/uk_energy/.env.example feeds/uk_energy/.env
 # edit feeds/uk_energy/.env
+
+cp feeds/weather/.env.example feeds/weather/.env
+# edit feeds/weather/.env
 ```
 
 Then run from the feed's directory:
@@ -82,6 +87,10 @@ uv run python -m src.app --server --port 9143
 # UK energy feed
 cd feeds/uk_energy
 uv run python -m src.app --server --port 9000
+
+# Weather feed
+cd feeds/weather
+uv run python -m src.app --server --port 9001
 ```
 
 The `--server` flag starts a local HTTP server that serves the generated image. Point Inky Dash's Image Feed URL to `http://<your-pi-ip>:<port>/<image-path>`.
@@ -90,5 +99,6 @@ The `--server` flag starts a local HTTP server that serves the generated image. 
 | ---------- | ------------ | --------------------------------------------- |
 | yt_capture | 9143         | `/latest_frame.png`                           |
 | uk_energy  | 9000         | `/screenshots/energy_data_<display_type>.png` |
+| weather    | 9001         | `/screenshots/weather_forecast_<display>.png` |
 
 See each feed's own README for full configuration options.

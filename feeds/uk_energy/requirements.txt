@@ -15,7 +15,7 @@ jinja2==3.1.6
 markupsafe==3.0.3
     # via jinja2
 playwright==1.60.0
-    # via inky-uk-energy
+    # via inky-dash-feeds-common
 pyee==13.0.1
     # via playwright
 python-dotenv==1.2.2

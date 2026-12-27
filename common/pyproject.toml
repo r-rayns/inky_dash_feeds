@@ -4,6 +4,9 @@ version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+screenshot = ["playwright>=1.51.0"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

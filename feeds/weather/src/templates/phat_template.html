@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inky Weather Forecast</title>
+    <style>
+      {{ baseStyle | safe }}
+
+      :root {
+        font-size: 14px;
+        --phat-104w: 212px;
+        --phat-104h: 104px;
+        --phat-112w: 250px;
+        --phat-112h: 112px;
+        {% if colourPalette == "red" %}
+        --primary: var(--red);
+        --secondary: var(--red);
+        --contrast: var(--white);
+        {% elif colourPalette == "yellow" %}
+        --primary: var(--yellow);
+        --secondary: var(--yellow);
+        --contrast: var(--black);
+        {% elif colourPalette == "redyellow" %}
+        --primary: var(--red);
+        --secondary: var(--yellow);
+        --contrast: var(--black);
+        {% else %}
+        --primary: var(--black);
+        --secondary: var(--black);
+        --contrast: var(--white);
+        {% endif %}
+      }
+      body {
+        height: 100%;
+      }
+      main {
+        height: 100%;
+      }
+
+      .container {
+        height: 100%;
+        border-color: var(--white);
+        border-width: 8px;
+        border-style: solid;
+        box-sizing: border-box;
+        font-weight: bold;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .time-header {
+        border-bottom-color: var(--white);
+        border-bottom-width: 4px;
+        border-bottom-style: solid;
+        text-align: center;
+      }
+
+      .info-grid {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 4px;
+      }
+          
+      .temperature {
+        grid-column: 2 / span 2;
+        grid-row: 1 / span 2;
+        align-items: center;
+        display: flex;
+        flex-flow: row;
+        gap: 0.5em;
+      }
+
+      .temperature span {
+        font-size: 22px;
+      }
+
+      .addtional-info {
+        grid-column: 2 / span 2;
+        grid-row: 3 / span 1;
+        <!-- display: grid; -->
+        <!-- grid-template-columns: repeat(2, 1fr); -->
+        <!-- grid-template-rows: repeat(2, 1fr); -->
+      }
+        
+      .weather-icon {
+        grid-column: 1 / span 1;
+        grid-row: 1 / span 3;
+        display: flex;
+      }
+
+      .sun-info {
+        display: flex;
+        flex-flow: column;
+      }
+
+      /* No room for sunrise/sunset beside the temperature on the 212x104 pHAT */
+      @media (max-width: 212px) {
+        .sun-info {
+          display: none;
+        }
+      }
+
+      .info-line-small {
+        display: flex;
+        align-items: center;
+        font-size: 0.9em;
+      }
+
+      .info-line-small svg {
+        width: 1.3em;
+        height: 1.2em;
+      }
+
+      .info-line {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+      }
+
+      .info-line svg {
+        width: 1.5em;
+        height: 1.5em;
+      }
+
+      svg path {
+        fill: currentColor;
+      }
+
+      .wind svg {
+        transform: rotate({{windDegrees - 180}}deg);
+      }
+
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <section class="time-header">
+          <span>{{dayOfWeek}} {{day}} {{month}} {{time}}</span>
+        </section>
+        <div class="info-grid">
+            <div class="weather-icon">
+              {{ weatherIcon | safe }}
+            </div>
+            <div class="temperature">
+              <span>{{ temperature }}°C</span>
+              <div class="sun-info">
+                <div class="info-line-small">{{ sunriseIcon | safe }} {{ sunrise }}</div>
+                <div class="info-line-small">{{ sunsetIcon | safe }} {{ sunset }}</div>
+              </div>
+            </div>
+            <div class="addtional-info">
+              <div class="info-line wind">{{ windIcon | safe }} {{ windSpeed }}mph</div>
+              <div class="info-line">{{ precipitationIcon | safe }} {{ precipitation }}mm</div>
+            </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

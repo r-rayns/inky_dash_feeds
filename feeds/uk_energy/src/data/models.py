@@ -84,7 +84,7 @@ class PHAT122(InkyDisplay):
     range = DisplayRange.PHAT
     type: DisplayType
     width: int = 250
-    height: int = 112
+    height: int = 122
     palette: PhatColourPalette | None
 
     def __init__(self, phat_122_type: DisplayType):

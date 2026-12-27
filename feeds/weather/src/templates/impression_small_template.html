@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inky Weather Forecast</title>
+    <style>
+      /* Shared by the 4" (640x400, 600x400) and 5.7" (600x448) Impressions */
+      {{ baseStyle | safe }}
+
+      :root {
+        font-size: 20px;
+      }
+
+      main {
+        height: 100%;
+        box-sizing: border-box;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        font-weight: bold;
+      }
+
+      svg {
+        display: block;
+      }
+
+      svg path {
+        fill: currentColor;
+      }
+
+      .container {
+        height: 100%;
+        border-color: var(--white);
+        border-width: 8px;
+        border-style: solid;
+        box-sizing: border-box;
+        font-weight: bold;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 16px;
+        border-bottom: 4px solid var(--white);
+        font-size: 1.3rem;
+      }
+
+      .current {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: 0 16px;
+      }
+
+      .weather-icon svg {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+      }
+
+      .temperature {
+        font-size: 3.5rem;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .feels-like {
+        margin-top: 12px;
+      }
+
+      .sun-info {
+        display: flex;
+        gap: 20px;
+        margin-top: 16px;
+      }
+
+      .sun-info div {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .sun-info svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .details {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 4px solid var(--white);
+      }
+
+      .detail {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 8px;
+      }
+
+      .detail + .detail {
+        border-left: 2px solid var(--white);
+      }
+
+      .detail svg {
+        width: 44px;
+        height: 44px;
+        flex: none;
+      }
+
+      .detail .label {
+        font-size: 0.8rem;
+      }
+
+      .wind svg {
+        transform: rotate({{ windDegrees - 180 }}deg);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <section class="header">
+          <span>{{ dayOfWeek }} {{ day }} {{ month }}</span>
+          <span>{{ time }}</span>
+        </section>
+        <section class="current">
+          <div class="weather-icon">{{ weatherIcon | safe }}</div>
+          <div>
+            <div class="temperature">{{ temperature }}°C</div>
+            <div class="feels-like">Feels like {{ apparentTemperature }}°C</div>
+            <div class="sun-info">
+              <div>{{ sunriseIcon | safe }} {{ sunrise }}</div>
+              <div>{{ sunsetIcon | safe }} {{ sunset }}</div>
+            </div>
+          </div>
+        </section>
+        <section class="details">
+          <div class="detail wind">
+            {{ windIcon | safe }}
+            <div>
+              <div class="label">Wind {{ windDirection }}</div>
+              {{ windSpeed }}mph
+            </div>
+          </div>
+          <div class="detail">
+            {{ precipitationIcon | safe }}
+            <div>
+              <div class="label">Rain</div>
+              {{ precipitation }}mm
+            </div>
+          </div>
+          <div class="detail">
+            {{ cloudIcon | safe }}
+            <div>
+              <div class="label">Cloud</div>
+              {{ cloudCover }}%
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

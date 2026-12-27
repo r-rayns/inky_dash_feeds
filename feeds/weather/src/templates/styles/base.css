@@ -1,0 +1,34 @@
+:root {
+  /* Inky display colours */
+  --black: #1c181c;
+  --white: #ffffff;
+  --green: #1dad23;
+  --blue: #1e1dae;
+  --red: #cd2425;
+  --yellow: #e7de23;
+  --orange: #d87b24;
+  /*  Font sizes */
+  --x-small: 0.6rem;
+  --small: 0.8rem;
+  --regular: 1rem;
+  --large: 1.2rem;
+  --x-large: 1.5rem;
+  --xl-large: 1.8rem;
+  --xll-large: 2rem;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-family: monospace;
+  text-rendering: geometricPrecision;
+  margin: 0;
+  padding: 0;
+  background-color: var(--black);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--white);
+}
